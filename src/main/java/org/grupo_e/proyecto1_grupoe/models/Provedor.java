@@ -21,7 +21,7 @@ public class Provedor {
     private String telefono;
     private String direccion;
     private String email;
-   // List<Productos>
+    // List<Productos>
     // List<ActividadComercial>
     // List<Clientes>
     // List<Facturas>
