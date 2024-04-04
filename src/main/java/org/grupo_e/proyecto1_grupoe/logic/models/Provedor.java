@@ -1,4 +1,4 @@
-package org.grupo_e.proyecto1_grupoe.models;
+package org.grupo_e.proyecto1_grupoe.logic.models;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
@@ -11,11 +11,19 @@ import lombok.NoArgsConstructor;
 @AllArgsConstructor
 @Builder
 @Entity
-@Table(name = "actividades")
-public class ActividadComercial {
+@Table(name = "provedores")
+public class Provedor {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
+    private long cedula;
     private String nombre;
-    private String descripcion;
+    private String telefono;
+    private String direccion;
+    private String email;
+    // List<Productos>
+    // List<ActividadComercial>
+    // List<Clientes>
+    // List<Facturas>
+
 }

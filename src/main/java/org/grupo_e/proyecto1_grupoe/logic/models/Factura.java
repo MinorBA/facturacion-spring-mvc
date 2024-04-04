@@ -1,4 +1,4 @@
-package org.grupo_e.proyecto1_grupoe.models;
+package org.grupo_e.proyecto1_grupoe.logic.models;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
