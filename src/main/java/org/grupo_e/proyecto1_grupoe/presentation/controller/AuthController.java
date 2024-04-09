@@ -42,7 +42,7 @@ public class AuthController {
         }
         if (result.hasErrors()) {
             model.addAttribute("user", user);
-            return "register";
+            return "presentation/register";
         }
         userService.saveUser(user);
         return "redirect:/login";

@@ -31,7 +31,7 @@ public class SecurityConfig {
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception{
         http.csrf().disable()
                 .authorizeRequests()
-                .requestMatchers("/login", "/register", "/css/**")
+                .requestMatchers("/login", "/register","/css/**")
                 .permitAll()
                 .and()
                 .formLogin(form -> form
