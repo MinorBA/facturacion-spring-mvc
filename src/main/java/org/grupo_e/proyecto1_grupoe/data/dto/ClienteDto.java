@@ -5,6 +5,7 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.grupo_e.proyecto1_grupoe.logic.models.Provedor;
 
 // POR TERMINAR
 @Data
@@ -18,4 +19,5 @@ public class ClienteDto {
     private String telefono;
     private String direccion;
     private String email;
+    private Provedor provedor;
 }

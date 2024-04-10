@@ -7,5 +7,6 @@ import java.util.Optional;
 
 public interface ProvedorRepository extends JpaRepository<Provedor, Long> {
     Optional<Provedor> findByNombre(String nombre);
+    Optional<Provedor> findByCedula(Long cedula);
 
 }
