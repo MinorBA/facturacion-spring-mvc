@@ -22,10 +22,15 @@ public class Factura {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private long numeroFactura;
-
+    private int cantidad;
     @CreationTimestamp
     private LocalDateTime createdOn;
+
     @ManyToOne
     @JoinColumn(name = "provedor_id", nullable = false)
     private Provedor provedor;
+
+    @ManyToOne
+    @JoinColumn(name = "cliente_id", nullable = false)
+    private Cliente cliente;
 }
