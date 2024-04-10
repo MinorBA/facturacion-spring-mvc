@@ -1,18 +1,10 @@
 <!DOCTYPE html>
-<html
-        xmlns:th="http://thymeleaf.org"
-        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:form="http://www.w3.org/1999/html"
-        layout:decorate="~{presentation/layout}">
+<html xmlns:th="http://thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:form="http://www.w3.org/1999/html" layout:decorate="~{presentation/layout}">
 <head>
-    <title>
-        Club List
-    </title>
+    <title>Club List</title>
 </head>
-
 <body class="d-flex flex-column h-100">
 <main class="flex-shrink-0">
-
-    <!-- Page Content-->
     <section layout:fragment="body" class="py-5">
         <div class="container px-5 my-5">
             <div th:if="${param.success}" class="alert alert-success">You are registered successfully</div>
@@ -21,24 +13,17 @@
                 <p class="lead fw-normal text-muted mb-0">Sus empresas</p>
             </div>
             <div class="row gx-5">
-
-                <div th:each="provedor :${provedor}" class="col-lg-6 mb-2">
+                <div th:each="provedor :${provedor}" class="col-lg-6 mb-2"> <!-- Asegúrate que la lista se llame 'provedores' en el modelo -->
                     <div class="position-relative mb-3">
                         <a th:text="${provedor.nombre}" class="h3 fw-bolder text-decoration-none link-dark stretched-link"
                            href="#!">Event name</a>
-
                     </div>
-                    <a class="btn btn-primary" th:href="@{/provedor/{provedorId}(provedorId=${provedor.id})}">View</a>
-                    <div th:if="${user.id} == ${provedor.createdBy.id}">
-                        <a class="btn btn-primary my-3" th:href="@{/provedor/{provedorId}/edit(provedorId=${provedor.id})}">Edit</a>
-                    </div>
+                    <a th:href="@{/provedor/view/{id}(id=${provedor.id})}" class="btn btn-primary">View</a>
+                    <a th:href="@{/provedor/edit/{id}(id=${provedor.id})}" class="btn btn-secondary">Edit</a>
                 </div>
-
             </div>
         </div>
     </section>
-
 </main>
-
 </body>
 </html>

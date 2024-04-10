@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Detalles del Proveedor</title>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+
+</head>
+<body>
+
+<div class="container">
+    <h1>Detalles del Proveedor</h1>
+    <div class="provedor-detalles">
+        <div>
+            <strong>ID:</strong>
+            <span th:text="${provedor.id}">1</span>
+        </div>
+        <div>
+            <strong>Cédula:</strong>
+            <span th:text="${provedor.cedula}">0123456789</span>
+        </div>
+        <div>
+            <strong>Nombre:</strong>
+            <span th:text="${provedor.nombre}">Nombre del proveedor</span>
+        </div>
+        <div>
+            <strong>Teléfono:</strong>
+            <span th:text="${provedor.telefono}">+123456789</span>
+        </div>
+        <div>
+            <strong>Dirección:</strong>
+            <span th:text="${provedor.direccion}">Dirección del proveedor</span>
+        </div>
+        <div>
+            <strong>Email:</strong>
+            <span th:text="${provedor.email}">email@proveedor.com</span>
+        </div>
+        <div>
+            <strong>Actividad Comercial:</strong>
+            <span th:text="${provedor.actividadComercial}">Venta de productos electrónicos</span>
+        </div>
+    </div>
+
+    <div class="botones">
+        <a th:href="@{/provedor}" class="btn btn-secondary">Volver a la lista</a>
+        <a th:href="@{'/provedor/edit/' + ${provedor.id}}" class="btn btn-primary">Editar Proveedor</a>
+    </div>
+</div>
+
+</body>
+</html>

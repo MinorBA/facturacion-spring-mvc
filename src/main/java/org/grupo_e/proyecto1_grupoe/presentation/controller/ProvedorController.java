@@ -68,25 +68,25 @@ public class ProvedorController {
     public String editProvedorForm(@PathVariable("provedorId") Long provedorId, Model model) {
         ProvedorDto provedor = provedorService.findProvedorById(provedorId);
         model.addAttribute("provedor", provedor);
-        return "provedor-edit";
+        return "presentation/provedor-edit";
     }
-    @PostMapping("/provedor/{provedorId}/edit")
+    @PostMapping("/provedor/{provedorId}")
     public String editProvedor(@PathVariable("provedorId") Long provedorId,
-                                @Valid @ModelAttribute("provedor") ProvedorDto provedorDto, BindingResult result, Model model) {
-        if(result.hasErrors()){
-            model.addAttribute("provedor", provedorDto);
-            return "provedor-edit";
+                               @Valid @ModelAttribute("provedor") ProvedorDto provedorDto,
+                               BindingResult result) {
+        if (result.hasErrors()) {
+            return "presentation/provedor-edit";
         }
-        provedorDto.setId(provedorId);
         provedorService.updateProvedor(provedorDto);
         return "redirect:/provedor";
     }
-    @GetMapping("/provedor/{provedorId}")
+
+    @GetMapping("/provedor/view/{provedorId}")
     public String showProvedor(@PathVariable("provedorId") Long provedorId, Model model) {
        UserEntity user = new UserEntity();
         ProvedorDto provedor = provedorService.findProvedorById(provedorId);
         model.addAttribute("user", user);
         model.addAttribute("provedor", provedor);
-        return "presentation/provedor-show";
+        return "presentation/provedor-view";
     }
 }
