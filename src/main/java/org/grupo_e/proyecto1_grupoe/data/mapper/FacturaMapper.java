@@ -4,7 +4,7 @@ import org.grupo_e.proyecto1_grupoe.data.dto.FacturaDto;
 import org.grupo_e.proyecto1_grupoe.logic.models.Factura;
 
 public class FacturaMapper {
-    public static FacturaDto mapFacturaDto(Factura factura){
+    public static FacturaDto mapToFacturaDto(Factura factura){
         FacturaDto facturaDto = FacturaDto.builder()
                 .id(factura.getId())
                 .numeroFactura(factura.getNumeroFactura())
@@ -15,7 +15,7 @@ public class FacturaMapper {
         return facturaDto;
     }
 
-    public static Factura mapFacturaDto(FacturaDto facturaDto){
+    public static Factura mapToFactura(FacturaDto facturaDto){
         Factura factura = Factura.builder()
                 .id(facturaDto.getId())
                 .numeroFactura(facturaDto.getNumeroFactura())
