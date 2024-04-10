@@ -64,16 +64,16 @@ public class ProvedorController {
         provedorService.saveProvedor(provedorDto);
         return "redirect:/provedor";
     }
-    @GetMapping("/provedor/{provedorId}/edit")
+    @GetMapping("/provedor/edit/{provedorId}")
     public String editProvedorForm(@PathVariable("provedorId") Long provedorId, Model model) {
         ProvedorDto provedor = provedorService.findProvedorById(provedorId);
         model.addAttribute("provedor", provedor);
         return "presentation/provedor-edit";
     }
-    @PostMapping("/provedor/{provedorId}")
+    @PostMapping("/provedor/edit/{provedorId}")
     public String editProvedor(@PathVariable("provedorId") Long provedorId,
                                @Valid @ModelAttribute("provedor") ProvedorDto provedorDto,
-                               BindingResult result) {
+                               BindingResult result, Model model) {
         if (result.hasErrors()) {
             return "presentation/provedor-edit";
         }
