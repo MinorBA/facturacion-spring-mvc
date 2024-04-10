@@ -53,7 +53,7 @@ public class ProvedorController {
     @GetMapping("/provedor/{provedorId}/delete")
     public String deleteProvedor(@PathVariable("provedorId") Long provedorId) {
         provedorService.deleteProvedor(provedorId);
-        return "redirect:/provedor";
+        return "redirect:provedor";
     }
     @PostMapping("/provedor/new")
     public String createProvedor(@Valid @ModelAttribute("provedor") ProvedorDto provedorDto, BindingResult result, Model model) {
@@ -72,19 +72,26 @@ public class ProvedorController {
     }
     @PostMapping("/provedor/edit/{provedorId}")
     public String editProvedor(@PathVariable("provedorId") Long provedorId,
-                               @Valid @ModelAttribute("provedor") ProvedorDto provedorDto,
+                               @Valid @ModelAttribute("provedor") ProvedorDto provedor,
                                BindingResult result, Model model) {
         if (result.hasErrors()) {
+            model.addAttribute("provedor", provedor);
             return "presentation/provedor-edit";
         }
-        provedorService.updateProvedor(provedorDto);
+        provedor.setId(provedorId);
+        provedorService.updateProvedor(provedor);
         return "redirect:/provedor";
     }
 
     @GetMapping("/provedor/view/{provedorId}")
     public String showProvedor(@PathVariable("provedorId") Long provedorId, Model model) {
-       UserEntity user = new UserEntity();
+        UserEntity user = new UserEntity();
         ProvedorDto provedor = provedorService.findProvedorById(provedorId);
+        String username = SecurityUtil.getSessionUser();
+        if(username != null) { //creo que aquí tambien se debio agregar esto
+            user = userService.findByUsername(username);
+            model.addAttribute("user", user);
+        }
         model.addAttribute("user", user);
         model.addAttribute("provedor", provedor);
         return "presentation/provedor-view";

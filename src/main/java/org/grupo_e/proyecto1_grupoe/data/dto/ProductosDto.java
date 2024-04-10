@@ -5,9 +5,9 @@ import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
+import org.grupo_e.proyecto1_grupoe.logic.models.Provedor;
 
 
-// POR TERMINAR!!!!
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -17,4 +17,5 @@ public class ProductosDto {
     private String codigo;
     private String nombre;
     private String descripcion;
+    private Provedor provedor;
 }
