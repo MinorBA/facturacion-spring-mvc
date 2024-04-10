@@ -36,6 +36,7 @@ public class ProvedorServiceImpl implements ProvedorService {
         String username = SecurityUtil.getSessionUser();
         UserEntity user = userRepository.findByUsername(username);
         Provedor provedor = maptoProvedor(provedorDto);
+        provedor.setCreatedBy(user);
         return provedorRepository.save(provedor);
     }
 

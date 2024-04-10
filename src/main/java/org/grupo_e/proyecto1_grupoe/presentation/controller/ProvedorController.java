@@ -62,7 +62,7 @@ public class ProvedorController {
            return "presentation/provedor-create";
        }
         provedorService.saveProvedor(provedorDto);
-        return "redirect:presentation/provedor";
+        return "redirect:/provedor";
     }
     @GetMapping("/provedor/{provedorId}/edit")
     public String editProvedorForm(@PathVariable("provedorId") Long provedorId, Model model) {
