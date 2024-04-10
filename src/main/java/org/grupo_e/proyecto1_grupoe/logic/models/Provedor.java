@@ -6,6 +6,9 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
+import java.util.ArrayList;
+import java.util.List;
+
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
@@ -21,9 +24,15 @@ public class Provedor {
     private String telefono;
     private String direccion;
     private String email;
-    // List<Productos>
-    // List<ActividadComercial>
-    // List<Clientes>
-    // List<Facturas>
+    private String actividadComercial;
+    @ManyToOne
+    @JoinColumn(name = "created_by", nullable = false)
+    private UserEntity createdBy;
+    @OneToMany(mappedBy = "provedor", cascade = CascadeType.REMOVE)
+    private List<Productos> productosList = new ArrayList<>();
+    @OneToMany(mappedBy = "provedor", cascade = CascadeType.REMOVE)
+    private List<Cliente> clientesList = new ArrayList<>();
+   @OneToMany(mappedBy = "provedor", cascade = CascadeType.REMOVE)
+    private List<Factura> facturasList = new ArrayList<>();
 
 }

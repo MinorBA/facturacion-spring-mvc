@@ -1,0 +1,97 @@
+<html
+        xmlns:th="http://thymeleaf.org"
+        xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+        layout:decorate="~{presentation/layout}">
+
+<head>
+    <title>
+        Provedor Create
+    </title>
+</head>
+
+<body class="d-flex flex-column h-100">
+<main class="flex-shrink-0">
+
+    <!-- Page Content-->
+    <section layout:fragment="body" class="py-5">
+        <div class="container">
+            <form role="form" method="post" th:action="@{/provedor/new}" th:object="${provedor}">
+                <input type="hidden" th:field="*{id}">
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="cedula">Cédula</label>
+                        <input
+                                type="text"
+                                class="form-control"
+                                id="cedula"
+                                name="cedula"
+                                th:field="*{cedula}"
+                                placeholder="Cédula">
+                        <p th:if="${#fields.hasErrors('cedula')}" class="text-danger" th:errors="*{cedula}"></p>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="nombre">Nombre</label>
+                        <input
+                                type="text"
+                                class="form-control"
+                                id="nombre"
+                                name="nombre"
+                                th:field="*{nombre}"
+                                placeholder="Nombre">
+                        <p th:if="${#fields.hasErrors('nombre')}" class="text-danger" th:errors="*{nombre}"></p>
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="telefono">Telefono</label>
+                        <input
+                                type="text"
+                                class="form-control"
+                                id="telefono"
+                                name="photoUrl"
+                                th:field="*{telefono}"
+                                placeholder="Teléfono">
+                        <p th:if="${#fields.hasErrors('telefono')}" class="text-danger" th:errors="*{telefono}"></p>
+                    </div>
+                </div>
+                <div class="form-group mb-3">
+                    <label for="direccion">Direccion</label>
+                    <input
+                            type="text"
+                            class="form-control"
+                            id="direccion"
+                            name="direccion"
+                            th:field="*{direccion}"
+                            placeholder="Dirección">
+                    <p th:if="${#fields.hasErrors('direccion')}" class="text-danger" th:errors="*{direccion}"></p>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="email">Email</label>
+                    <input
+                            type="text"
+                            class="form-control"
+                            id="email"
+                            name="email"
+                            th:field="*{email}"
+                            placeholder="Email">
+                    <p th:if="${#fields.hasErrors('email')}" class="text-danger" th:errors="*{email}"></p>
+                </div>
+                <div class="form-group col-md-6">
+                    <label for="actividadComercial">Actividad Comercial</label>
+                    <input
+                            type="text"
+                            class="form-control"
+                            id="actividadComercial"
+                            name="actividadComercial"
+                            th:field="*{actividadComercial}"
+                            placeholder="Actividad Comercial">
+                    <p th:if="${#fields.hasErrors('actividadComercial')}" class="text-danger" th:errors="*{actividadComercial}"></p>
+                </div>
+
+                <button type="submit" class="btn btn-primary">Create</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+</body>
+</html>

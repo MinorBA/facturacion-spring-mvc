@@ -22,4 +22,7 @@ public class Cliente {
     private String telefono;
     private String direccion;
     private String email;
+    @ManyToOne
+    @JoinColumn(name = "provedor_id", nullable = false)
+    private Provedor provedor;
 }

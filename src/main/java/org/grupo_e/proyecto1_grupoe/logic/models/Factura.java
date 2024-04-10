@@ -25,4 +25,7 @@ public class Factura {
 
     @CreationTimestamp
     private LocalDateTime createdOn;
+    @ManyToOne
+    @JoinColumn(name = "provedor_id", nullable = false)
+    private Provedor provedor;
 }

@@ -20,4 +20,7 @@ public class Productos {
     private String codigo;
     private String nombre;
     private String descripcion;
+    @ManyToOne
+    @JoinColumn(name = "provedor_id", nullable = false)
+    private Provedor provedor;
 }
