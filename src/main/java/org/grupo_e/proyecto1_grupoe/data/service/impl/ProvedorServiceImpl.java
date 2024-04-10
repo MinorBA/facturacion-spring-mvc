@@ -37,9 +37,6 @@ public class ProvedorServiceImpl implements ProvedorService {
         UserEntity user = userRepository.findByUsername(username);
         Provedor provedor = maptoProvedor(provedorDto);
         provedor.setCreatedBy(user);
-        if(provedor.getCedula() == provedorRepository.findByCedula(provedor.getCedula()).get().getCedula()) {
-            //agregar error
-        }
         return provedorRepository.save(provedor);
     }
 
