@@ -13,7 +13,7 @@ public class ProvedorMapper {
                 .email(provedor.getEmail())
                 .createdBy(provedor.getCreatedBy())
                 .actividadComercial(provedor.getActividadComercial())
-                .productosList(provedor.getProductosList())
+                .productoList(provedor.getProductoList())
                 .clientesList(provedor.getClientesList())
                 .facturasList(provedor.getFacturasList())
                 .build();
@@ -28,7 +28,7 @@ public class ProvedorMapper {
                 .email(provedorDto.getEmail())
                 .createdBy(provedorDto.getCreatedBy())
                 .actividadComercial(provedorDto.getActividadComercial())
-                .productosList(provedorDto.getProductosList())
+                .productoList(provedorDto.getProductoList())
                 .clientesList(provedorDto.getClientesList())
                 .facturasList(provedorDto.getFacturasList())
                 .build();

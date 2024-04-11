@@ -13,13 +13,14 @@ import lombok.NoArgsConstructor;
 @Builder
 @Entity
 @Table(name = "productos")
-public class Productos {
+public class Producto {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private String codigo;
     private String nombre;
     private String descripcion;
+    private Double precio;
     @ManyToOne
     @JoinColumn(name = "provedor_id", nullable = false)
     private Provedor provedor;

@@ -4,7 +4,7 @@ import org.grupo_e.proyecto1_grupoe.data.dto.ProductosDto;
 import org.grupo_e.proyecto1_grupoe.data.repository.ProductosRepository;
 import org.grupo_e.proyecto1_grupoe.data.repository.ProvedorRepository;
 import org.grupo_e.proyecto1_grupoe.data.service.ProductosService;
-import org.grupo_e.proyecto1_grupoe.logic.models.Productos;
+import org.grupo_e.proyecto1_grupoe.logic.models.Producto;
 import org.grupo_e.proyecto1_grupoe.logic.models.Provedor;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -28,22 +28,22 @@ public class ProductosServiceImpl implements ProductosService {
 
     @Override
     public ProductosDto findProductosById(long id) {
-        Productos productos = productosRepository.findById(id).get();
-        return mapToProductosDto(productos);
+        Producto producto = productosRepository.findById(id).get();
+        return mapToProductosDto(producto);
     }
 
     @Override
-    public Productos saveProductos(long provedorId, ProductosDto productosDto) {
+    public Producto saveProductos(long provedorId, ProductosDto productosDto) {
         Provedor provedor = provedorRepository.findById(provedorId).get();
-        Productos productos = mapToProductos(productosDto);
-        productos.setProvedor(provedor);
-        return productosRepository.save(productos);
+        Producto producto = mapToProductos(productosDto);
+        producto.setProvedor(provedor);
+        return productosRepository.save(producto);
     }
 
     @Override
     public void updateProductos(ProductosDto productosDto) {
-        Productos productos = mapToProductos(productosDto);
-        productosRepository.save(productos);
+        Producto producto = mapToProductos(productosDto);
+        productosRepository.save(producto);
     }
 
     @Override
@@ -53,7 +53,7 @@ public class ProductosServiceImpl implements ProductosService {
 
     @Override
     public List<ProductosDto> findAllProductos() {
-        List<Productos> productos = productosRepository.findAll();
+        List<Producto> productos = productosRepository.findAll();
         return productos.stream().map(productos1 -> mapToProductosDto(productos1)).collect(Collectors.toList());
     }
 }

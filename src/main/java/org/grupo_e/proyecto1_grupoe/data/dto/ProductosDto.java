@@ -18,4 +18,5 @@ public class ProductosDto {
     private String nombre;
     private String descripcion;
     private Provedor provedor;
+    private Double precio;
 }

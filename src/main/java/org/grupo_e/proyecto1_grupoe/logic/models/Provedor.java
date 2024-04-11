@@ -29,7 +29,7 @@ public class Provedor {
     @JoinColumn(name = "created_by", nullable = false)
     private UserEntity createdBy;
     @OneToMany(mappedBy = "provedor", cascade = CascadeType.REMOVE)
-    private List<Productos> productosList = new ArrayList<>();
+    private List<Producto> productoList = new ArrayList<>();
     @OneToMany(mappedBy = "provedor", cascade = CascadeType.REMOVE)
     private List<Cliente> clientesList = new ArrayList<>();
    @OneToMany(mappedBy = "provedor", cascade = CascadeType.REMOVE)

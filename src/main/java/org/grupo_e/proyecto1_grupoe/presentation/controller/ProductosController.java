@@ -3,9 +3,8 @@ package org.grupo_e.proyecto1_grupoe.presentation.controller;
 import jakarta.validation.Valid;
 import org.grupo_e.proyecto1_grupoe.data.dto.ProductosDto;
 import org.grupo_e.proyecto1_grupoe.data.service.ProductosService;
-import org.grupo_e.proyecto1_grupoe.data.service.ProvedorService;
 import org.grupo_e.proyecto1_grupoe.data.service.UserService;
-import org.grupo_e.proyecto1_grupoe.logic.models.Productos;
+import org.grupo_e.proyecto1_grupoe.logic.models.Producto;
 import org.grupo_e.proyecto1_grupoe.logic.models.UserEntity;
 import org.grupo_e.proyecto1_grupoe.logic.security.SecurityUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -47,9 +46,9 @@ public class ProductosController {
 
     @GetMapping("/productos/new")
     public String createProductosForm(@PathVariable("provedorId") Long provedorId, Model model){
-        Productos productos = new Productos();
+        Producto producto = new Producto();
         model.addAttribute("provedorId", provedorId);
-        model.addAttribute("productos", productos);
+        model.addAttribute("productos", producto);
         return "presentation/productos-create";
     }
 
