@@ -62,7 +62,7 @@ public class ProductosController {
         //Tal vez aqui se deberia llamar a provedorService para que busque el provedor
         return "redirect:presentation/provedor/edit/{provedorId}";
     }
-    @GetMapping("/productos/{productosId}/delete")
+    @GetMapping("/productos/delete/{productosId}")
     public String deleteProductos(@PathVariable("productosId") Long productosId) {
         productosService.deleteProductos(productosId);
         return "redirect:presentation/productos";

@@ -76,13 +76,16 @@
                 </div>
                 <div class="form-group col-md-6">
                     <label for="actividadComercial">Actividad Comercial</label>
-                    <input
-                            type="text"
+                    <select type="text"
                             class="form-control"
                             id="actividadComercial"
                             name="actividadComercial"
                             th:field="*{actividadComercial}"
                             placeholder="Actividad Comercial">
+                        <option value="ACP">Actividad primaria</option>
+                        <option value="ACS">Actividad secundaria</option>
+                        <option value="ACT">Actividad terciaria</option>
+                    </select>
                     <p th:if="${#fields.hasErrors('actividadComercial')}" class="text-danger" th:errors="*{actividadComercial}"></p>
                 </div>
 

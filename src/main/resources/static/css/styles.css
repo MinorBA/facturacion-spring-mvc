@@ -10846,3 +10846,27 @@ html {
   background-repeat: no-repeat;
   min-height: 15rem;
 }
+
+/*===================Tablas================================*/
+
+.tabla {
+  width: 10%;
+  border-collapse: collapse;
+  border: 1px solid #0dcaf0;
+}
+.tabla th, .tabla td {
+  border: 1px solid #0dcaf0;
+  padding: 8px;
+  text-align: left;
+}
+.tabla th {
+  background-color: #f2f2f2;
+}
+/* Estilos para los enlaces */
+.tabla a {
+  color: #0dcaf0;
+  text-decoration: none;
+}
+.tabla a:hover {
+  text-decoration: underline;
+}
