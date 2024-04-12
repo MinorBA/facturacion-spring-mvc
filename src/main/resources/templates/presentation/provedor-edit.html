@@ -52,6 +52,7 @@
                     <td th:text="${cliente.getDireccion()}"/>
                     <td th:text="${cliente.getTelefono()}"/>
                     <td th:text="${cliente.getEmail()}"/>
+                    <td class="botones"> <a th:href="@{/productos/delete/{clienteId}(clienteId=${cliente.id})}">Eliminar</a></td>
                 </tr>
                 </tbody>
                 <button type="submit" class="btn btn-primary">Agregar</button>
