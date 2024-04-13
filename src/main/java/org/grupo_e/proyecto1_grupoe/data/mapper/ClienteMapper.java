@@ -12,6 +12,7 @@ public class ClienteMapper {
                 .telefono(cliente.getTelefono())
                 .direccion(cliente.getDireccion())
                 .email(cliente.getEmail())
+                .provedor(cliente.getProvedor())
                 .build();
         return clienteDto;
     }
@@ -23,6 +24,7 @@ public class ClienteMapper {
                 .telefono(clienteDto.getTelefono())
                 .direccion(clienteDto.getDireccion())
                 .email(clienteDto.getEmail())
+                .provedor(clienteDto.getProvedor())
                 .build();
         return cliente;
     }

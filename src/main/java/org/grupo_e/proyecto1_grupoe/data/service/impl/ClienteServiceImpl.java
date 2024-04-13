@@ -33,11 +33,11 @@ public class ClienteServiceImpl implements ClienteService {
     }
 
     @Override
-    public Cliente saveCliente(Long provedorId, ClienteDto clienteDto) {
+    public void saveCliente(Long provedorId, ClienteDto clienteDto) {
         Provedor provedor = provedorRepository.findById(provedorId).get();
         Cliente cliente = mapToCliente(clienteDto);
         cliente.setProvedor(provedor);
-        return clienteRepository.save(cliente);
+        clienteRepository.save(cliente);
     }
 
     @Override

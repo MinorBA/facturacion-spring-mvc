@@ -33,11 +33,11 @@ public class ProductosServiceImpl implements ProductosService {
     }
 
     @Override
-    public Producto saveProductos(long provedorId, ProductosDto productosDto) {
+    public void saveProductos(long provedorId, ProductosDto productosDto) {
         Provedor provedor = provedorRepository.findById(provedorId).get();
         Producto producto = mapToProductos(productosDto);
         producto.setProvedor(provedor);
-        return productosRepository.save(producto);
+        productosRepository.save(producto);
     }
 
     @Override

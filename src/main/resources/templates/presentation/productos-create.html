@@ -10,11 +10,7 @@
 
 <div class="container">
     <h1>Registrar Producto</h1>
-    <form th:action="@{'presentation/productos-create' + ${productos.id}}" th:object="${productos}" method="post">
-        <div class="form-group">
-            <label for="id">ID:</label>
-            <input type="text" id="id" name="id" th:field="*{id}" readonly class="form-control"/>
-        </div>
+    <form th:action="@{'/productos/' + ${provedorId}}" th:object="${productos}" method="post">
         <div class="form-group">
             <label for="codigo">Código:</label>
             <input type="text" id="codigo" name="codigo" th:field="*{codigo}" class="form-control"/>

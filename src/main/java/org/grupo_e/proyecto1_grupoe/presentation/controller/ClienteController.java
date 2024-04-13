@@ -2,9 +2,13 @@ package org.grupo_e.proyecto1_grupoe.presentation.controller;
 
 import jakarta.validation.Valid;
 import org.grupo_e.proyecto1_grupoe.data.dto.ClienteDto;
+import org.grupo_e.proyecto1_grupoe.data.dto.ProvedorDto;
 import org.grupo_e.proyecto1_grupoe.data.service.ClienteService;
+import org.grupo_e.proyecto1_grupoe.data.service.ProvedorService;
 import org.grupo_e.proyecto1_grupoe.data.service.UserService;
 import org.grupo_e.proyecto1_grupoe.logic.models.Cliente;
+import org.grupo_e.proyecto1_grupoe.logic.models.Producto;
+import org.grupo_e.proyecto1_grupoe.logic.models.Provedor;
 import org.grupo_e.proyecto1_grupoe.logic.models.UserEntity;
 import org.grupo_e.proyecto1_grupoe.logic.security.SecurityUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,15 +24,17 @@ import java.util.List;
 @Controller
 public class ClienteController {
     private ClienteService clienteService;
-    //private ProvedorService provedorService;
+    private ProvedorService provedorService;
     private UserService userService;
 
     @Autowired
-    public ClienteController(ClienteService clienteService, UserService userService) {
+    public ClienteController(ClienteService clienteService, UserService userService, ProvedorService provedorService) {
         this.clienteService = clienteService;
         this.userService = userService;
+        this.provedorService = provedorService;
     }
 
+    //Tal vez deba borrarlo
     @GetMapping("/cliente")
     public String listCliente(Model model){
         UserEntity user = new UserEntity();
@@ -43,7 +49,22 @@ public class ClienteController {
         return "presentation/cliente-list";
     }
 
-    @GetMapping("/cliente/new")
+    @GetMapping("/cliente/{provedorId}")
+    public String listClienteDelProvedor(@PathVariable("provedorId")Long provedorId,Model model){
+        UserEntity user = new UserEntity();
+        ProvedorDto provedorDto = provedorService.findProvedorById(provedorId);
+        List<Cliente> clientes = provedorDto.getClientesList();
+        String username = SecurityUtil.getSessionUser();
+        if(username!=null){
+            user = userService.findByUsername(username);
+            model.addAttribute("user", user);
+        }
+        model.addAttribute("user", user);
+        model.addAttribute("cliente", clientes);
+        return "presentation/cliente-list";
+    }
+
+    @GetMapping("/cliente/new/{provedorId}")
     public String createClienteForm(@PathVariable("provedorId") Long provedorId, Model model){
         Cliente cliente = new Cliente();
         model.addAttribute("provedorId", provedorId);
@@ -51,20 +72,20 @@ public class ClienteController {
         return "presentation/cliente-create";
     }
 
-    @PostMapping("/cliente/new")
-    public String createCliente(@PathVariable("provedorId") Long provedorId, @Valid @ModelAttribute("cliente") ClienteDto clienteDto, BindingResult result, Model model){
+    @PostMapping("/cliente/{provedorId}")
+    public String createCliente(@PathVariable("provedorId") Long provedorId, @ModelAttribute("cliente") ClienteDto clienteDto, BindingResult result, Model model){
         if(result.hasErrors()){
             model.addAttribute("cliente", clienteDto);
             return "presentation/cliente-create";
         }
         clienteService.saveCliente(provedorId, clienteDto);
-        //Tal vez aqui se deberia llamar a provedorService para que busque el provedor
-        return "redirect:presentation/provedor/edit/{provedorId}";
+        return "redirect:/provedor"; //ideal que vuelva al provedor edit
     }
     @GetMapping("/cliente/delete/{clienteId}")
     public String deleteCliente(@PathVariable("clienteId") Long clienteId) {
+        Provedor provedor = clienteService.findClienteById(clienteId).getProvedor();
         clienteService.deleteCliente(clienteId);
-        return "redirect:presentation/provedor/edit/{provedorId}";
+        return "redirect:/cliente/" + provedor.getId();
     }
 
     @GetMapping("/cliente/edit/{clienteId}")
@@ -85,7 +106,7 @@ public class ClienteController {
         cliente.setId(clienteId);
         cliente.setProvedor(clienteDto.getProvedor());
         clienteService.updateCliente(cliente);
-        return "redirect:/presentation/provedor/edit/{provedorId}";
+        return "redirect:/cliente/" + cliente.getProvedor().getId();
     }
 
 

@@ -10,11 +10,7 @@
 
 <div class="container">
     <h1>Registrar Cliente</h1>
-    <form th:action="@{'presentation/cliente-create' + ${cliente.id}}" th:object="${cliente}" method="post">
-        <div class="form-group">
-            <label for="id">ID:</label>
-            <input type="text" id="id" name="id" th:field="*{id}" readonly class="form-control"/>
-        </div>
+    <form th:action="@{'/cliente/' + ${provedorId}}" th:object="${cliente}" method="post">
         <div class="form-group">
             <label for="cedula">Cédula:</label>
             <input type="text" id="cedula" name="cedula" th:field="*{cedula}" class="form-control"/>

@@ -40,8 +40,14 @@
             <input type="text" id="actividadComercial" name="actividadComercial" th:field="*{actividadComercial}" class="form-control"/>
         </div><br>
         <div class="form group">
-                <a th:href="@{/productos}" class="btn btn-primary">Ver Productos</a>
-                <a th:href="@{/cliente}"  type="submit" class="btn btn-primary">Ver Clientes</a>
+            <label>Productos: </label><br>
+            <a th:href="@{'/productos/'+ ${provedor.id}}" class="btn btn-primary">Ver Productos </a>
+            <a th:href="@{'/productos/new/'+ ${provedor.id}}" class="btn btn-primary"> Registrar Productos</a>
+        </div><br>
+        <div class="form-group">
+            <label>Clientes: </label><br>
+            <a th:href="@{'/cliente/' + ${provedor.id}}"  type="submit" class="btn btn-primary">Ver Clientes </a>
+            <a th:href="@{'/cliente/new/'+ ${provedor.id}}" class="btn btn-primary"> Registrar Clientes</a>
         </div><br>
         <div class="form-group">
             <button type="submit" class="btn btn-primary">Guardar Cambios</button>

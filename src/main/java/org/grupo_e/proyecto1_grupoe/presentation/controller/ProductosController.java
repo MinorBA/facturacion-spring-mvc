@@ -2,9 +2,12 @@ package org.grupo_e.proyecto1_grupoe.presentation.controller;
 
 import jakarta.validation.Valid;
 import org.grupo_e.proyecto1_grupoe.data.dto.ProductosDto;
+import org.grupo_e.proyecto1_grupoe.data.dto.ProvedorDto;
 import org.grupo_e.proyecto1_grupoe.data.service.ProductosService;
+import org.grupo_e.proyecto1_grupoe.data.service.ProvedorService;
 import org.grupo_e.proyecto1_grupoe.data.service.UserService;
 import org.grupo_e.proyecto1_grupoe.logic.models.Producto;
+import org.grupo_e.proyecto1_grupoe.logic.models.Provedor;
 import org.grupo_e.proyecto1_grupoe.logic.models.UserEntity;
 import org.grupo_e.proyecto1_grupoe.logic.security.SecurityUtil;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -17,19 +20,28 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
 import java.util.List;
-
 @Controller
 public class ProductosController {
     private ProductosService productosService;
-    //private ProvedorService provedorService;
+    private ProvedorService provedorService;
     private UserService userService;
 
     @Autowired
-    public ProductosController(ProductosService productosService, UserService userService) {
+    public ProductosController(ProductosService productosService, UserService userService, ProvedorService provedorService) {
         this.productosService = productosService;
         this.userService = userService;
+        this.provedorService = provedorService;
     }
 
+    @GetMapping("/productos/{provedorId}")
+    public String listProductosDelProvedor(@PathVariable("provedorId")Long provedorId, Model model){ //en este metodo falta la parte de seguridad
+        ProvedorDto provedorDto = provedorService.findProvedorById(provedorId);
+        List<Producto> productos = provedorDto.getProductoList();
+        model.addAttribute("productos", productos);
+        return "presentation/productos-list";
+    }
+
+    //Tal vez deba borrarlo
     @GetMapping("/productos")
     public String listProductos(Model model){
         UserEntity user = new UserEntity();
@@ -44,7 +56,7 @@ public class ProductosController {
         return "presentation/productos-list";
     }
 
-    @GetMapping("/productos/new")
+    @GetMapping("/productos/new/{provedorId}")
     public String createProductosForm(@PathVariable("provedorId") Long provedorId, Model model){
         Producto producto = new Producto();
         model.addAttribute("provedorId", provedorId);
@@ -52,20 +64,20 @@ public class ProductosController {
         return "presentation/productos-create";
     }
 
-    @PostMapping("/productos/new")
+    @PostMapping("/productos/{provedorId}")
     public String createProductos(@PathVariable("provedorId") Long provedorId, @Valid @ModelAttribute("productos") ProductosDto productosDto, BindingResult result, Model model){
         if(result.hasErrors()){
             model.addAttribute("productos", productosDto);
             return "presentation/productos-create";
         }
         productosService.saveProductos(provedorId, productosDto);
-        //Tal vez aqui se deberia llamar a provedorService para que busque el provedor
-        return "redirect:presentation/provedor/edit/{provedorId}";
+        return "redirect:/provedor"; //ideal que vuelva al provedor edit
     }
     @GetMapping("/productos/delete/{productosId}")
     public String deleteProductos(@PathVariable("productosId") Long productosId) {
+        Provedor provedor = productosService.findProductosById(productosId).getProvedor();
         productosService.deleteProductos(productosId);
-        return "redirect:presentation/productos";
+        return "redirect:/productos/" + provedor.getId();
     }
 
     @GetMapping("/productos/edit/{productosId}")
@@ -86,7 +98,7 @@ public class ProductosController {
         productos.setId(productosId);
         productos.setProvedor(productosDto.getProvedor());
         productosService.updateProductos(productos);
-        return "redirect:/productos"; //Aqui puede que se redireccione a la provedor/edit
+        return "redirect:/productos/" + productos.getProvedor().getId();
     }
 
 }

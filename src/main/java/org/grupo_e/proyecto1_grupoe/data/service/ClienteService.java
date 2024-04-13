@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface ClienteService {
     ClienteDto findClienteById(long id);
-    Cliente saveCliente(Long provedorId, ClienteDto clienteDto);
+    void saveCliente(Long provedorId, ClienteDto clienteDto);
     void updateCliente(ClienteDto clienteDto);
     void deleteCliente(long id);
     List<ClienteDto> findAllCliente();

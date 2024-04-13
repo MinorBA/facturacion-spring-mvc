@@ -1,41 +1,38 @@
 <!DOCTYPE html>
-<html xmlns:th="http://thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:form="http://www.w3.org/1999/html" layout:decorate="~{presentation/layout}">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Editar Productos</title>
-</head>
-<body class="d-flex flex-column h-100">
-<main class="flex-shrink-0">
-    <section layout:fragment="body" class="py-5">
-        <div class="container px-5 my-5">
+    <meta charset="UTF-8">
+    <title>Product Edir</title>
 
-            <div class="text-center mb-5">
-                <h1 class="fw-bolder">Editar Productos</h1>
-            </div>
-            <div class="row gx-5">
-                <div th:each="productos :${productos}" class="col-lg-6 mb-2">
-                    <div class="form group">
-                        <label>Producto:</label>
-                        <table class="tabla">
-                            <thead>
-                            <tr> <th>Código</th> <th>Nombre</th> <th>Descripción</th>  <th>Precio</th> <th> </th> </tr>
-                            </thead>
-                            <tbody>
-                            <tr th:each="producto: ${provedor.getProductoList()}">
-                                <td th:text="${producto.getCodigo()}"/>
-                                <td th:text="${producto.getNombre()}"/>
-                                <td th:text="${producto.getDescripcion()}"/>
-                                <td th:text="${producto.getPrecio()}"/>
-                                <td class="botones"> <a th:href="@{/productos/delete/{productoId}(productoId=${producto.id})}">Eliminar</a></td>
-                            </tr>
-                            </tbody>
-                        </table>
-                        <div class="form-group">
-                            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
-                            <a th:href="@{/productos}" class="btn btn-secondary">Cancelar</a>
-                        </div>
-                    </div>
-                </div>
-    </section>
-</main>
+    <link rel="stylesheet" th:href="@{/css/styles.css}">
+</head>
+<body>
+
+<div class="container">
+    <h1>Editar Producto</h1>
+    <form th:action="@{'/productos/edit/' + ${productos.id}}" th:object="${productos}" method="post">
+        <div class="form-group">
+            <label for="codigo">Código:</label>
+            <input type="text" id="codigo" name="codigo" th:field="*{codigo}" class="form-control"/>
+        </div>
+        <div class="form-group">
+            <label for="nombre">Nombre:</label>
+            <input type="text" id="nombre" name="nombre" th:field="*{nombre}" class="form-control"/>
+        </div>
+        <div class="form-group">
+            <label for="descripcion">Descripción:</label>
+            <input type="text" id="descripcion" name="descripcion" th:field="*{descripcion}" class="form-control"/>
+        </div>
+        <div class="form-group">
+            <label for="precio">Precio:</label>
+            <input type="text" id="precio" name="precio" th:field="*{precio}" class="form-control"/>
+        </div>
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            <a th:href="@{/productos}" class="btn btn-secondary">Cancelar</a>
+        </div>
+    </form>
+</div>
+
 </body>
 </html>

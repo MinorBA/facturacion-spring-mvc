@@ -10850,7 +10850,7 @@ html {
 /*===================Tablas================================*/
 
 .tabla {
-  width: 10%;
+  width: 100%;
   border-collapse: collapse;
   border: 1px solid #0dcaf0;
 }

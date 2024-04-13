@@ -7,7 +7,7 @@ import java.util.List;
 
 public interface ProductosService {
     ProductosDto findProductosById(long id);
-    Producto saveProductos(long provedorId, ProductosDto productosDto);
+    void saveProductos(long provedorId, ProductosDto productosDto);
     void updateProductos(ProductosDto productosDto);
     void deleteProductos(long id);
     List<ProductosDto> findAllProductos();
