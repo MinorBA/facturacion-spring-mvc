@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:form="http://www.w3.org/1999/html" layout:decorate="~{presentation/layout}">
+<head>
+    <title>Lista de Clientes</title>
+</head>
+<body class="d-flex flex-column h-100">
+<main class="flex-shrink-0">
+    <section layout:fragment="body" class="py-5">
+        <div class="container px-5 my-5">
+
+            <div class="text-center mb-5">
+                <h1 class="fw-bolder">Clientes</h1>
+                <p class="lead fw-normal text-muted mb-0">Clientes agregados en el sistema</p>
+            </div>
+            <div class="row gx-5">
+                <div th:each="cliente :${cliente}" class="col-lg-6 mb-2">
+                    <div class="form group">
+                        <label>Clientes:</label>
+                        <table class="tabla">
+                            <thead>
+                            <tr> <th>Cédula</th> <th>Nombre</th> <th>Dirección</th>  <th>Teléfono</th> <th>Correo</th> </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="cliente: ${provedor.getClientesList()}">
+                                <td th:text="${cliente.getCedula()}"/>
+                                <td th:text="${cliente.getNombre()}"/>
+                                <td th:text="${cliente.getDireccion()}"/>
+                                <td th:text="${cliente.getTelefono()}"/>
+                                <td th:text="${cliente.getEmail()}"/>
+                                <td class="botones"> <a th:href="@{/cliente/delete/{clienteId}(clienteId=${cliente.id})}">Eliminar</a></td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+                    <a th:href="@{/productos}" class="btn btn-secondary">Cancelar</a>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+</body>
+</html>

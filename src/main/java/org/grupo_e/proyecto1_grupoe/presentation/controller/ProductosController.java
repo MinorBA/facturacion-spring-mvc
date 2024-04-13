@@ -89,5 +89,4 @@ public class ProductosController {
         return "redirect:/productos"; //Aqui puede que se redireccione a la provedor/edit
     }
 
-    //se necesita ver un producto especifico?
 }

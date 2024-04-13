@@ -88,5 +88,5 @@ public class ClienteController {
         return "redirect:/presentation/provedor/edit/{provedorId}";
     }
 
-    //se necesita ver un cliente en especifico?
+
 }

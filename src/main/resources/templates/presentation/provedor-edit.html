@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>Editar Proveedor</title>
-    <!-- Agrega tus enlaces a CSS aquí -->
+
     <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
 <body>
@@ -38,44 +38,11 @@
         <div class="form-group">
             <label for="actividadComercial">Actividad Comercial:</label>
             <input type="text" id="actividadComercial" name="actividadComercial" th:field="*{actividadComercial}" class="form-control"/>
-        </div>
+        </div><br>
         <div class="form group">
-            <label>Clientes:</label>
-            <table class="tabla">
-                <thead>
-                <tr> <th>Cedula</th> <th>Nombre</th> <th>Direccion</th>  <th>Telefono</th> <th>Correo</th> </tr>
-                </thead>
-                <tbody>
-                <tr th:each="cliente: ${provedor.getClientesList()}">
-                    <td th:text="${cliente.getCedula()}"/>
-                    <td th:text="${cliente.getNombre()}"/>
-                    <td th:text="${cliente.getDireccion()}"/>
-                    <td th:text="${cliente.getTelefono()}"/>
-                    <td th:text="${cliente.getEmail()}"/>
-                    <td class="botones"> <a th:href="@{/productos/delete/{clienteId}(clienteId=${cliente.id})}">Eliminar</a></td>
-                </tr>
-                </tbody>
-                <button type="submit" class="btn btn-primary">Agregar</button>
-            </table>
-        </div>
-        <div class="form group">
-            <label>Producto:</label>
-            <table class="tabla">
-                <thead>
-                <tr> <th>Codigo</th> <th>Nombre</th> <th>Descripcion</th>  <th>Precio</th> <th> </th> </tr>
-                </thead>
-                <tbody>
-                <tr th:each="producto: ${provedor.getProductoList()}">
-                    <td th:text="${producto.getCodigo()}"/>
-                    <td th:text="${producto.getNombre()}"/>
-                    <td th:text="${producto.getDescripcion()}"/>
-                    <td th:text="${producto.getPrecio()}"/>
-                    <td class="botones"> <a th:href="@{/productos/delete/{productoId}(productoId=${producto.id})}">Eliminar</a></td>
-                </tr>
-                </tbody>
-                <button type="submit" class="btn btn-primary">Agregar</button>
-            </table>
-        </div>
+                <a th:href="@{/productos}" class="btn btn-primary">Ver Productos</a>
+                <a th:href="@{/cliente}"  type="submit" class="btn btn-primary">Ver Clientes</a>
+        </div><br>
         <div class="form-group">
             <button type="submit" class="btn btn-primary">Guardar Cambios</button>
             <a th:href="@{/provedor}" class="btn btn-secondary">Cancelar</a>

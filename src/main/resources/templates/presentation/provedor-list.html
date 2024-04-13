@@ -13,7 +13,7 @@
                 <p class="lead fw-normal text-muted mb-0">Sus empresas</p>
             </div>
             <div class="row gx-5">
-                <div th:each="provedor :${provedor}" class="col-lg-6 mb-2"> <!-- Asegúrate que la lista se llame 'provedores' en el modelo -->
+                <div th:each="provedor :${provedor}" class="col-lg-6 mb-2">
                     <div class="position-relative mb-3">
                         <a th:text="${provedor.nombre}" class="h3 fw-bolder text-decoration-none link-dark stretched-link"
                            href="#!">Event name</a>

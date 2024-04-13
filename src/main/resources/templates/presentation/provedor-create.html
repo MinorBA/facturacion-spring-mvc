@@ -12,7 +12,7 @@
 <body class="d-flex flex-column h-100">
 <main class="flex-shrink-0">
 
-    <!-- Page Content-->
+
     <section layout:fragment="body" class="py-5">
         <div class="container">
             <form role="form" method="post" th:action="@{/provedor/new}" th:object="${provedor}">
@@ -41,7 +41,7 @@
                         <p th:if="${#fields.hasErrors('nombre')}" class="text-danger" th:errors="*{nombre}"></p>
                     </div>
                     <div class="form-group col-md-6">
-                        <label for="telefono">Telefono</label>
+                        <label for="telefono">Teléfono</label>
                         <input
                                 type="text"
                                 class="form-control"
@@ -53,7 +53,7 @@
                     </div>
                 </div>
                 <div class="form-group mb-3">
-                    <label for="direccion">Direccion</label>
+                    <label for="direccion">Dirección</label>
                     <input
                             type="text"
                             class="form-control"
