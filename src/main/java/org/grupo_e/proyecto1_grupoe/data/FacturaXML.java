@@ -13,15 +13,6 @@ import org.w3c.dom.Element;
 
 import java.util.List;
 
-//private long id;
-//private long numeroFactura;
-//private Provedor provedor;
-//private Cliente cliente;
-//private List<Productos> listProductos;
-//private int cantidad;
-
-//@CreationTimestamp
-//private LocalDateTime createdOn;
 public class FacturaXML {
     public void generateXML(FacturaDto factura) {
         try {
@@ -144,6 +135,12 @@ public class FacturaXML {
             }
 
             root.appendChild(listDoc);
+
+            dato = String.valueOf(factura.total());
+            Element total = doc.createElement("Total");
+            total.appendChild(doc.createTextNode(dato));
+            root.appendChild(total);
+
 
 
 
