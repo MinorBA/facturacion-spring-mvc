@@ -7,6 +7,7 @@ public class ProvedorMapper {
     public static ProvedorDto maptoProvedorDto(Provedor provedor) {
         ProvedorDto provedorDto = ProvedorDto.builder()
                 .id(provedor.getId())
+                .cedula(provedor.getCedula())
                 .nombre(provedor.getNombre())
                 .direccion(provedor.getDireccion())
                 .telefono(provedor.getTelefono())
@@ -22,6 +23,7 @@ public class ProvedorMapper {
     public static Provedor maptoProvedor(ProvedorDto provedorDto) {
         Provedor provedor = Provedor.builder()
                 .id(provedorDto.getId())
+                .cedula(provedorDto.getCedula())
                 .nombre(provedorDto.getNombre())
                 .direccion(provedorDto.getDireccion())
                 .telefono(provedorDto.getTelefono())
