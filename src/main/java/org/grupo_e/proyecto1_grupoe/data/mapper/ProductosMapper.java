@@ -11,6 +11,7 @@ public class ProductosMapper {
                 .nombre(producto.getNombre())
                 .descripcion(producto.getDescripcion())
                 .precio(producto.getPrecio())
+                .provedor(producto.getProvedor())
                 .build();
         return productosDto;
     }
@@ -21,6 +22,8 @@ public class ProductosMapper {
                 .codigo(productosDto.getCodigo())
                 .nombre(productosDto.getNombre())
                 .descripcion(productosDto.getDescripcion())
+                .precio(productosDto.getPrecio())
+                .provedor(productosDto.getProvedor())
                 .build();
         return producto;
     }

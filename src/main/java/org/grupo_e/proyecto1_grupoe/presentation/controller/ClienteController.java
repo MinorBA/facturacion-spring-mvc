@@ -73,7 +73,8 @@ public class ClienteController {
     }
 
     @PostMapping("/cliente/{provedorId}")
-    public String createCliente(@PathVariable("provedorId") Long provedorId, @ModelAttribute("cliente") ClienteDto clienteDto, BindingResult result, Model model){
+    public String createCliente(@PathVariable("provedorId") Long provedorId,@Valid @ModelAttribute("cliente") ClienteDto clienteDto,
+                                BindingResult result, Model model){
         if(result.hasErrors()){
             model.addAttribute("cliente", clienteDto);
             return "presentation/cliente-create";

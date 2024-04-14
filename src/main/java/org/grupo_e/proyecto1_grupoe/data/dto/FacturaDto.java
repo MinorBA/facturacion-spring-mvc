@@ -1,5 +1,6 @@
 package org.grupo_e.proyecto1_grupoe.data.dto;
 
+import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -20,6 +21,7 @@ import java.util.List;
 @AllArgsConstructor
 public class FacturaDto {
     private long id;
+    @NotEmpty(message = "El numero de factura es obligatorio")
     private long numeroFactura;
     private Provedor provedor;
     private Cliente cliente;

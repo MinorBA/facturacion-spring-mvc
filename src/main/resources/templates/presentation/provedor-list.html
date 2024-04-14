@@ -16,7 +16,9 @@
                 <div th:each="provedor :${provedor}" class="col-lg-6 mb-2">
                     <div class="position-relative mb-3">
                         <a th:text="${provedor.nombre}" class="h3 fw-bolder text-decoration-none link-dark stretched-link"
-                           href="#!">Event name</a>
+                           href="#!">provedor nombre</a><br>
+                        <a th:text="${provedor.cedula}" class="h3 fw-bolder text-decoration-none link-dark stretched-link"
+                           href="#!">provedor cedula</a>
                     </div>
                     <a th:href="@{/provedor/view/{id}(id=${provedor.id})}" class="btn btn-primary">View</a>
                     <a th:href="@{/provedor/edit/{id}(id=${provedor.id})}" class="btn btn-secondary">Edit</a>

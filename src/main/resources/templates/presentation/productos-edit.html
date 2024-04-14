@@ -2,7 +2,7 @@
 <html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Product Edir</title>
+    <title>Product Edit</title>
 
     <link rel="stylesheet" th:href="@{/css/styles.css}">
 </head>
@@ -14,19 +14,23 @@
         <div class="form-group">
             <label for="codigo">Código:</label>
             <input type="text" id="codigo" name="codigo" th:field="*{codigo}" class="form-control"/>
+            <p th:if="${#fields.hasErrors('codigo')}" class="text-danger" th:errors="*{codigo}"></p>
         </div>
         <div class="form-group">
             <label for="nombre">Nombre:</label>
             <input type="text" id="nombre" name="nombre" th:field="*{nombre}" class="form-control"/>
+            <p th:if="${#fields.hasErrors('nombre')}" class="text-danger" th:errors="*{nombre}"></p>
         </div>
         <div class="form-group">
             <label for="descripcion">Descripción:</label>
             <input type="text" id="descripcion" name="descripcion" th:field="*{descripcion}" class="form-control"/>
+            <p th:if="${#fields.hasErrors('descripcion')}" class="text-danger" th:errors="*{descripcion}"></p>
         </div>
         <div class="form-group">
             <label for="precio">Precio:</label>
             <input type="text" id="precio" name="precio" th:field="*{precio}" class="form-control"/>
-        </div>
+            <p th:if="${#fields.hasErrors('precio')}" class="text-danger" th:errors="*{precio}"></p>
+        </div><br>
         <div class="form-group">
             <button type="submit" class="btn btn-primary">Guardar Cambios</button>
             <a th:href="@{/productos}" class="btn btn-secondary">Cancelar</a>
