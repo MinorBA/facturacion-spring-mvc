@@ -8,6 +8,7 @@ import lombok.NoArgsConstructor;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
+import java.util.List;
 
 // POR TERMINAR!!!!!!!
 
@@ -33,4 +34,15 @@ public class Factura {
     @ManyToOne
     @JoinColumn(name = "cliente_id", nullable = false)
     private Cliente cliente;
+
+    public List<Producto> getListProductos() {
+        return provedor.getProductoList();
+    }
+
+    public Double total(){
+        double total = 0.0;
+        for (Producto listProducto : getListProductos())
+            total += listProducto.getPrecio();
+        return total;
+    }
 }

@@ -3,18 +3,24 @@ package org.grupo_e.proyecto1_grupoe.data;
 import javax.xml.parsers.DocumentBuilder;
 import javax.xml.parsers.DocumentBuilderFactory;
 import javax.xml.parsers.ParserConfigurationException;
+import javax.xml.transform.*;
+import javax.xml.transform.dom.DOMSource;
+import javax.xml.transform.stream.StreamResult;
 
 import org.grupo_e.proyecto1_grupoe.data.dto.FacturaDto;
 import org.grupo_e.proyecto1_grupoe.logic.models.Cliente;
+import org.grupo_e.proyecto1_grupoe.logic.models.Factura;
 import org.grupo_e.proyecto1_grupoe.logic.models.Producto;
 import org.grupo_e.proyecto1_grupoe.logic.models.Provedor;
 import org.w3c.dom.Document;
 import org.w3c.dom.Element;
 
+import java.io.File;
+import java.time.format.DateTimeFormatter;
 import java.util.List;
 
 public class FacturaXML {
-    public void generateXML(FacturaDto factura) {
+    public void generateXML(Factura factura) {
         try {
             DocumentBuilderFactory documentFactory = DocumentBuilderFactory.newInstance();
             DocumentBuilder docuBuilder = documentFactory.newDocumentBuilder();
@@ -30,7 +36,7 @@ public class FacturaXML {
             numFactura.appendChild(doc.createTextNode(dato));
             root.appendChild(numFactura);
 
-            dato = String.valueOf(factura.getCreatedOn());
+            dato = factura.getCreatedOn().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
             Element fecha = doc.createElement("FechaEmision");
             fecha.appendChild(doc.createTextNode(dato));
             root.appendChild(fecha);
@@ -141,11 +147,20 @@ public class FacturaXML {
             total.appendChild(doc.createTextNode(dato));
             root.appendChild(total);
 
+            // creacion del xml file
+            // transformando el objeto DOM a XML
+            Transformer transformer = TransformerFactory.newInstance().newTransformer();
+            transformer.setOutputProperty(OutputKeys.INDENT, "yes");
+            transformer.setOutputProperty("{http://xml.apache.org/xslt}indent-amount", "2");
+            // initialize StreamResult with File object to save to file
+
+            StreamResult result = new StreamResult(new File("factura" + factura.getId() +".xml"));
+            DOMSource source = new DOMSource(doc);
+            transformer.transform(source, result);
 
 
 
-
-        } catch (ParserConfigurationException pce) {
+        } catch (ParserConfigurationException | TransformerException pce) {
             System.out.println(pce.getMessage());
         }
     }

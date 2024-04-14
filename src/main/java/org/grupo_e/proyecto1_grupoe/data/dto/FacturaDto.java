@@ -29,10 +29,4 @@ public class FacturaDto {
     @CreationTimestamp
     private LocalDateTime createdOn;
 
-    public Double total(){
-        double total = 0.0;
-        for (Producto listProducto : listProductos)
-            total += listProducto.getPrecio();
-        return total;
-    }
 }

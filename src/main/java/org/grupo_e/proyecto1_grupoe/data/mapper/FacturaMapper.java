@@ -11,6 +11,7 @@ public class FacturaMapper {
                 .provedor(factura.getProvedor())
                 .cliente(factura.getCliente())
                 .cantidad(factura.getCantidad())
+                .createdOn(factura.getCreatedOn())
                 .build();
         return facturaDto;
     }
@@ -22,6 +23,7 @@ public class FacturaMapper {
                 .provedor(facturaDto.getProvedor())
                 .cliente(facturaDto.getCliente())
                 .cantidad(facturaDto.getCantidad())
+                .createdOn(facturaDto.getCreatedOn())
                 .build();
         return factura;
     }
