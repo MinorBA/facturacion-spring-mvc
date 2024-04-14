@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:form="http://www.w3.org/1999/html" layout:decorate="~{presentation/layout}">
 <head>
-    <title>Club List</title>
+    <title>Sistema Factura Electrónica</title>
 </head>
 <body class="d-flex flex-column h-100">
 <main class="flex-shrink-0">
@@ -10,7 +10,6 @@
             <div th:if="${param.success}" class="alert alert-success">You are registered successfully</div>
             <div class="text-center mb-5">
                 <h1 class="fw-bolder">Sistema Factura Electrónica</h1>
-                <p class="lead fw-normal text-muted mb-0">Sus empresas</p>
             </div>
             <div class="row gx-5">
                 <div th:each="provedor :${provedor}" class="col-lg-6 mb-2">
@@ -20,9 +19,11 @@
                         <a th:text="${provedor.cedula}" class="h3 fw-bolder text-decoration-none link-dark stretched-link"
                            href="#!">provedor cedula</a>
                     </div>
-                    <a th:href="@{/provedor/view/{id}(id=${provedor.id})}" class="btn btn-primary">View</a>
-                    <a th:href="@{/provedor/edit/{id}(id=${provedor.id})}" class="btn btn-secondary">Edit</a>
+                    <a th:href="@{/provedor/view/{id}(id=${provedor.id})}" class="btn btn-primary">Ver</a>
+                    <a th:href="@{/provedor/edit/{id}(id=${provedor.id})}" class="btn btn-secondary">Editar</a>
                     <a th:href="@{/provedor/delete/{id}(id=${provedor.id})}" class="btn btn-secondary">Eliminar</a>
+                    <a th:href="@{/facturas/new/{provedorId}(provedorId=${provedor.id})}" class="btn btn-secondary">Facturar</a>
+
                 </div>
             </div>
         </div>

@@ -50,12 +50,17 @@
                     <option value="Construcción">Construcción</option>
                     <option value="Suministro de Electricidad, Gas, Vapor y Aire Acondicionado">Suministro de Electricidad, Gas, Vapor y Aire Acondicionado</option>
                     <option value="Suministro de Agua; Alcantarillado, Gestión de Desechos y Actividades de Saneamiento">Suministro de Agua; Alcantarillado, Gestión de Desechos y Actividades de Saneamiento</option>
-                    <option value="servicios bancarios turísticos">servicios bancarios turísticos</option>
+                    <option value="servicios bancarios turísticos">Servicios bancarios turísticos</option>
                     <option value="Servicios de telecomunicaciones">Servicios de telecomunicaciones</option>
                     <option value="Servicios turísticos">Servicios turísticos</option>
                     <option value="Servicios medicos">Servicios medicos</option>
+                    <option value="Servicios medicos">Servicios profesionales</option>
                 </select>
                 <p th:if="${#fields.hasErrors('actividadComercial')}" class="text-danger" th:errors="*{actividadComercial}"></p>
+        </div><br>
+        <div class="form-group">
+            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            <a th:href="@{/provedor}" class="btn btn-secondary">Cancelar</a>
         </div><br>
         <div class="form group">
             <label>Productos: </label><br>
@@ -67,10 +72,6 @@
             <a th:href="@{'/cliente/' + ${provedor.id}}"  type="submit" class="btn btn-primary">Ver Clientes </a>
             <a th:href="@{'/cliente/new/'+ ${provedor.id}}" class="btn btn-primary"> Registrar Clientes</a>
         </div><br>
-        <div class="form-group">
-            <button type="submit" class="btn btn-primary">Guardar Cambios</button>
-            <a th:href="@{/provedor}" class="btn btn-secondary">Cancelar</a>
-        </div>
     </form>
 </div>
 

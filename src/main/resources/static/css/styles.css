@@ -10862,11 +10862,16 @@ html {
 .tabla th {
   background-color: #f2f2f2;
 }
-/* Estilos para los enlaces */
+
 .tabla a {
   color: #0dcaf0;
   text-decoration: none;
 }
 .tabla a:hover {
   text-decoration: underline;
+}
+
+.right-align {
+  display: flex;
+  justify-content: flex-end;
 }

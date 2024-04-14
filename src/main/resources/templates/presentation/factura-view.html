@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" xmlns:form="http://www.w3.org/1999/html" layout:decorate="~{presentation/layout}">
+<head>
+    <title>Factura</title>
+
+</head>
+<body class="d-flex flex-column h-100">
+<main class="flex-shrink-0">
+    <section layout:fragment="body" class="py-5">
+        <div class="container px-5 my-5">
+            <div class="text-center mb-5">
+                <h1 class="fw-bolder">Detalle de Factura</h1>
+                <p class="lead fw-normal text-muted mb-0">Número de Factura: <span th:text="${factura.numeroFactura}"></span></p>
+                <p class="lead fw-normal text-muted">Fecha: <span th:text="${#temporals.format(factura.createdOn, 'dd/MM/yyyy HH:mm')}"></span></p>
+            </div>
+
+            <!-- Información del proveedor -->
+            <div>
+                <h3>Proveedor</h3>
+                <p>Nombre: <span th:text="${factura.provedor.nombre}"></span></p>
+                <p>Cédula: <span th:text="${factura.provedor.cedula}"></span></p>
+                <p>Dirección: <span th:text="${factura.provedor.direccion}"></span></p>
+                <p>Teléfono: <span th:text="${factura.provedor.telefono}"></span></p>
+                <p>E-mail: <span th:text="${factura.provedor.email}"></span></p>
+                <p>Actividad Comercial: <span th:text="${factura.provedor.actividadComercial}"></span></p>
+
+            </div>
+
+            <!-- Información del cliente -->
+            <div>
+                <h3>Cliente</h3>
+                <p>Nombre: <span th:text="${factura.cliente.nombre}"></span></p>
+                <p>Cedula: <span th:text="${factura.cliente.cedula}"></span></p>
+                <p>E-mail: <span th:text="${factura.cliente.email}"></span></p>
+                <p>Dirección: <span th:text="${factura.cliente.direccion}"></span></p>
+                <p>Teléfono: <span th:text="${factura.cliente.telefono}"></span></p>
+
+            </div>
+
+
+            <table class="tabla">
+                <thead>
+                <tr> <th>Código</th> <th>Nombre</th> <th>Cantidad</th> <th>Precio Unitario</th> <th>Subtotal</th> </tr>
+                </thead>
+                <tbody>
+                <tr th:each="producto :${factura.getListProductos()}">
+                    <td th:text="${producto.codigo}"></td>
+                    <td th:text="${producto.nombre}"></td>
+                    <td th:text="${factura.cantidad}"></td>
+                    <td th:text="${producto.precio}"></td>
+                    <td th:text="${factura.cantidad * producto.precio}"></td>
+                </tr>
+                </tbody>
+                <tfoot>
+                <tr>
+                    <td colspan="4">Total</td>
+                    <td th:text="${factura.total()}"></td>
+                </tr>
+                </tfoot>
+            </table>
+
+        </div>
+    </section>
+</main>
+</body>
+</html>

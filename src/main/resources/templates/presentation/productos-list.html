@@ -12,25 +12,30 @@
                 <p class="lead fw-normal text-muted mb-0">Productos agregados en el sistema</p>
             </div>
             <div class="row gx-5">
-                <div th:each="productos :${productos}" class="col-lg-7 mb-2">
+                <div th:if="${not #lists.isEmpty(productos)}" class="col-lg-7 mb-2">
+
                     <div class="form group">
                         <table class="tabla">
                             <thead>
                             <tr> <th>Código</th> <th>Nombre</th> <th>Descripción</th>  <th>Precio</th> <th>&nbsp;</th> <th>&nbsp;</th> </tr>
                             </thead>
                             <tbody>
-                            <tr>
-                                <td th:text="${productos.getCodigo()}"/>
-                                <td th:text="${productos.getNombre()}"/>
-                                <td th:text="${productos.getDescripcion()}"/>
-                                <td th:text="${productos.getPrecio()}"/>
-                                <td class="botones"> <a th:href="@{/productos/delete/{productosId}(productosId=${productos.id})}" class="btn btn-secondary">Eliminar</a></td>
-                                <td class="botones"><a th:href="@{/productos/edit/{productosId}(productosId=${productos.id})}" class="btn btn-secondary">Edit</a></td>
+                            <tr th:each="producto :${productos}">
+                                <td th:text="${producto.getCodigo()}"/>
+                                <td th:text="${producto.getNombre()}"/>
+                                <td th:text="${producto.getDescripcion()}"/>
+                                <td th:text="${producto.getPrecio()}"/>
+                                <td class="botones"> <a th:href="@{/productos/delete/{id}(id=${producto.id})}" class="btn btn-secondary">Eliminar</a></td>
+                                <td class="botones"><a th:href="@{/productos/edit/{id}(id=${producto.id})}" class="btn btn-secondary">Edit</a></td>
                             </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
+            </div>
+
+            <div class="right-align">
+                <a th:href="@{/provedor}" class="btn btn-secondary">Cancelar</a>
             </div>
         </div>
     </section>
