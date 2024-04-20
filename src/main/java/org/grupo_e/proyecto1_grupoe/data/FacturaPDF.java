@@ -34,9 +34,11 @@ public class FacturaPDF {
         document.add(new Paragraph("Correo Electrónico: "+ factura.getCliente().getEmail()));
         document.add(Chunk.NEWLINE);
 
-        PdfPTable table = new PdfPTable(4);
+        PdfPTable table = new PdfPTable(5);
         table.setWidthPercentage(100);
         table.setHorizontalAlignment(1);
+        PdfPCell cantidadCell = new PdfPCell(new Phrase("Cantidad"));
+        cantidadCell.setBackgroundColor(BaseColor.GRAY);
         PdfPCell productoCell = new PdfPCell(new Phrase("Producto"));
         productoCell.setBackgroundColor(BaseColor.GRAY);
         productoCell.setHorizontalAlignment(1);
@@ -49,13 +51,16 @@ public class FacturaPDF {
         PdfPCell precioCell = new PdfPCell(new Phrase("Precio Unitario"));
         precioCell.setHorizontalAlignment(1);
         precioCell.setBackgroundColor(BaseColor.GRAY);
+        table.addCell(cantidadCell);
         table.addCell(productoCell);
         table.addCell(codigoCell);
         table.addCell(descripcionCell);
         table.addCell(precioCell);
 
+
         List<Producto> productos = factura.getListProductos();
         for (Producto producto : productos) {
+            table.addCell(String.valueOf(factura.getCantidad()));
             table.addCell(producto.getNombre());
             table.addCell(String.valueOf(producto.getCodigo()));
             table.addCell(producto.getDescripcion());

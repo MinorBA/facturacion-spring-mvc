@@ -34,7 +34,7 @@ public class ProvedorServiceImpl implements ProvedorService {
     @Override
     public Provedor saveProvedor(ProvedorDto provedorDto) {
         String username = SecurityUtil.getSessionUser();
-        UserEntity user = userRepository.findByUsername(username);
+        UserEntity user = userRepository.findByUsername("minor");
         Provedor provedor = maptoProvedor(provedorDto);
         provedor.setCreatedBy(user);
         return provedorRepository.save(provedor);
@@ -43,7 +43,7 @@ public class ProvedorServiceImpl implements ProvedorService {
     @Override
     public void updateProvedor(ProvedorDto provedorDto) {
         String username = SecurityUtil.getSessionUser();
-        UserEntity user = userRepository.findByUsername(username);
+        UserEntity user = userRepository.findByUsername("minor");
         Provedor provedor = maptoProvedor(provedorDto);
         provedor.setCreatedBy(user);
         provedorRepository.save(provedor);

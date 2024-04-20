@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<FacturacionElectronica>
+  <NumeroFactura>1</NumeroFactura>
+  <FechaEmision>13/04/2024</FechaEmision>
+  <Emisor>
+    <Nombre>paco</Nombre>
+    <Identificacion>1</Identificacion>
+    <Direccion>coronado</Direccion>
+    <CorreoElectronico>paco@</CorreoElectronico>
+    <NumeroTelefonico>1111-1111</NumeroTelefonico>
+    <ActividadComercial>vender</ActividadComercial>
+  </Emisor>
+  <Receptor>
+    <CodigoCliente>1</CodigoCliente>
+    <Nombre>carlos</Nombre>
+    <Identificacion>1</Identificacion>
+    <Direccion>alajue</Direccion>
+    <CorreoElectronico>carlo@</CorreoElectronico>
+    <NumeroTelefonico>2222-22220</NumeroTelefonico>
+  </Receptor>
+  <ListaProductos>
+    <Producto>
+      <Codigo>1</Codigo>
+      <Nombre>manzana</Nombre>
+      <Descripcion>esto es una manzana</Descripcion>
+      <Precio>450.0</Precio>
+    </Producto>
+    <Producto>
+      <Codigo>2</Codigo>
+      <Nombre>tomate</Nombre>
+      <Descripcion>esto es un tomate</Descripcion>
+      <Precio>750.0</Precio>
+    </Producto>
+  </ListaProductos>
+  <Total>1200.0</Total>
+</FacturacionElectronica>
