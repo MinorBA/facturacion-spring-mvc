@@ -72,12 +72,13 @@ public class ProvedorController {
     }
     @PostMapping("/provedor/edit/{provedorId}")
     public String editProvedor(@PathVariable("provedorId") Long provedorId,
-                               @Valid @ModelAttribute("provedor") ProvedorDto provedorDto,
+                               @Valid @ModelAttribute("provedor") ProvedorDto provedor,
                                BindingResult result, Model model) {
         if (result.hasErrors()) {
             return "presentation/provedor-edit";
         }
-        provedorService.updateProvedor(provedorDto);
+        provedor.setId(provedorId);
+        provedorService.updateProvedor(provedor);
         return "redirect:/provedor";
     }
 

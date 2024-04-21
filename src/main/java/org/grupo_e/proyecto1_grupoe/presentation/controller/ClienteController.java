@@ -34,7 +34,6 @@ public class ClienteController {
         this.provedorService = provedorService;
     }
 
-    //Tal vez deba borrarlo
     @GetMapping("/cliente")
     public String listCliente(Model model){
         UserEntity user = new UserEntity();

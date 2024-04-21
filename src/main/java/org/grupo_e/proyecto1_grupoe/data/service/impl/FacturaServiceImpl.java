@@ -37,12 +37,8 @@ public class FacturaServiceImpl implements FacturaService {
     }
 
     @Override
-    public Factura saveFactura(long provedorId, long clienteId, FacturaDto facturaDto) {
-        Provedor provedor = provedorRepository.findById(provedorId).get();
-        Cliente cliente = clienteRepository.findById(clienteId).get();
+    public Factura saveFactura(FacturaDto facturaDto) {
         Factura factura = mapToFactura(facturaDto);
-        factura.setProvedor(provedor);
-        factura.setCliente(cliente);
         return facturasRepository.save(factura);
     }
 

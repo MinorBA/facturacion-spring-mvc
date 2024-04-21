@@ -23,7 +23,6 @@ public class Factura {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private long id;
     private long numeroFactura;
-    private int cantidad;
     @CreationTimestamp
     private LocalDateTime createdOn;
     

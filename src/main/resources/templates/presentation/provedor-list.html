@@ -22,7 +22,7 @@
                     <a th:href="@{/provedor/view/{id}(id=${provedor.id})}" class="btn btn-primary">Ver</a>
                     <a th:href="@{/provedor/edit/{id}(id=${provedor.id})}" class="btn btn-secondary">Editar</a>
                     <a th:href="@{/provedor/delete/{id}(id=${provedor.id})}" class="btn btn-secondary">Eliminar</a>
-                    <a th:href="@{/facturas/new/{provedorId}(provedorId=${provedor.id})}" class="btn btn-secondary">Facturar</a>
+                    <a th:href="@{'/factura/new/' + ${provedor.id}}" class="btn btn-secondary">Facturar</a>
 
                 </div>
             </div>

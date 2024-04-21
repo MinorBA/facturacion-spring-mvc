@@ -13,14 +13,14 @@
                 <p class="lead fw-normal text-muted mb-0">Clientes agregados en el sistema</p>
             </div>
             <div class="row gx-5">
-                <div th:each="cliente :${cliente}" class="col-lg-7 mb-2">
+                <div th:if="${not #lists.isEmpty(cliente)}" class="col-lg-7 mb-2">
                     <div class="form group">
                         <table class="tabla">
                             <thead>
                             <tr> <th>Cédula</th> <th>Nombre</th> <th>Dirección</th>  <th>Teléfono</th> <th>Correo</th>  <th>&nbsp;</th> <th>&nbsp;</th> </tr>
                             </thead>
                             <tbody>
-                            <tr>
+                            <tr th:each="cliente :${cliente}">
                                 <td th:text="${cliente.getCedula()}"/>
                                 <td th:text="${cliente.getNombre()}"/>
                                 <td th:text="${cliente.getDireccion()}"/>

@@ -119,6 +119,11 @@ public class FacturaXML {
                 productoDoc = doc.createElement("Producto");
                 listDoc.appendChild(productoDoc);
 
+                dato = String.valueOf(value.getCantidad());
+                Element cantidadProducto = doc.createElement("Cantidad");
+                cantidadProducto.appendChild(doc.createTextNode(dato));
+                productoDoc.appendChild(cantidadProducto);
+
                 dato = value.getCodigo();
                 Element codigoProducto = doc.createElement("Codigo");
                 codigoProducto.appendChild(doc.createTextNode(dato));

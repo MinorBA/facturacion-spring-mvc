@@ -10,7 +10,6 @@ public class FacturaMapper {
                 .numeroFactura(factura.getNumeroFactura())
                 .provedor(factura.getProvedor())
                 .cliente(factura.getCliente())
-                .cantidad(factura.getCantidad())
                 .createdOn(factura.getCreatedOn())
                 .build();
         return facturaDto;
@@ -22,7 +21,6 @@ public class FacturaMapper {
                 .numeroFactura(facturaDto.getNumeroFactura())
                 .provedor(facturaDto.getProvedor())
                 .cliente(facturaDto.getCliente())
-                .cantidad(facturaDto.getCantidad())
                 .createdOn(facturaDto.getCreatedOn())
                 .build();
         return factura;

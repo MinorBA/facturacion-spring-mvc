@@ -20,12 +20,12 @@ public class main {
         List<Cliente> listC = new ArrayList<>();
         List<Factura> listF = new ArrayList<>();
         Provedor provedor = new Provedor(1,1,"paco","1111-1111","coronado","paco@","vender", user,list, listC,listF);
-        Producto pro = new Producto(1,"1","manzana","esto es una manzana",450.00,provedor);
-        Producto pro1 = new Producto(2,"2","tomate","esto es un tomate",750.00,provedor);
+        Producto pro = new Producto(1,"1","manzana","esto es una manzana",450.00,2,provedor);
+        Producto pro1 = new Producto(2,"2","tomate","esto es un tomate",750.00,1,provedor);
         list.add(pro);
         list.add(pro1);
         Cliente cliente = new Cliente(1,1,"carlos","2222-22220","alajue","carlo@",provedor);
-        FacturaDto facturaDto = new FacturaDto(1,1,provedor,cliente,list,1,time);
+        FacturaDto facturaDto = new FacturaDto(1,1,provedor,cliente,list,time);
         Factura factura = FacturaMapper.mapToFactura(facturaDto);
         FacturaPDF pdf = new FacturaPDF();
         pdf.generarPDF(factura);

@@ -57,10 +57,9 @@ public class FacturaPDF {
         table.addCell(descripcionCell);
         table.addCell(precioCell);
 
-
         List<Producto> productos = factura.getListProductos();
         for (Producto producto : productos) {
-            table.addCell(String.valueOf(factura.getCantidad()));
+            table.addCell(String.valueOf(producto.getCantidad()));
             table.addCell(producto.getNombre());
             table.addCell(String.valueOf(producto.getCodigo()));
             table.addCell(producto.getDescripcion());
