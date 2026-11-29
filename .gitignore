@@ -31,3 +31,7 @@ build/
 
 ### VS Code ###
 .vscode/
+
+### Archivos generados por la app ###
+Factura*.pdf
+factura*.xml
