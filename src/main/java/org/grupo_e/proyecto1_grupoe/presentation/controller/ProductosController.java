@@ -67,6 +67,7 @@ public class ProductosController {
     @PostMapping("/productos/{provedorId}")
     public String createProductos(@PathVariable("provedorId") Long provedorId, @Valid @ModelAttribute("productos") ProductosDto productosDto, BindingResult result, Model model){
         if(result.hasErrors()){
+            model.addAttribute("provedorId", provedorId);
             model.addAttribute("productos", productosDto);
             return "presentation/productos-create";
         }

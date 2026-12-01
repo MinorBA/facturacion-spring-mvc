@@ -11,4 +11,5 @@ public interface FacturaService {
     void updateFactura(FacturaDto facturaDto);
     void deleteFactura(long id);
     List<FacturaDto> findAllFactura();
+    List<FacturaDto> findFacturasByProvedor(long provedorId);
 }

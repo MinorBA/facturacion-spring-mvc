@@ -21,6 +21,14 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDateTime;
 import java.util.List;
 
@@ -51,6 +59,14 @@ public class FacturasController {
         return "presentation/facturas-list";
     }
 
+    @GetMapping("/factura/provedor/{provedorId}")
+    public String listFacturasDelProvedor(@PathVariable("provedorId") Long provedorId, Model model) {
+        ProvedorDto provedor = provedorService.findProvedorById(provedorId);
+        model.addAttribute("provedorNombre", provedor.getNombre());
+        model.addAttribute("factura", facturaService.findFacturasByProvedor(provedorId));
+        return "presentation/facturas-list";
+    }
+
     @GetMapping("/factura/new/{provedorId}")
     public String createFacturaForm(@PathVariable("provedorId") Long provedorId, Model model) {
         FacturaDto factura = new FacturaDto();
@@ -75,22 +91,39 @@ public class FacturasController {
         Provedor provedor = ProvedorMapper.maptoProvedor(provedorDto);
         facturaDto.setProvedor(provedor);
         facturaDto.setCreatedOn(LocalDateTime.now());
-        Factura factura = FacturaMapper.mapToFactura(facturaDto);
+        // Se guarda primero para que la factura tenga su id real (se usa en el nombre de los archivos)
+        Factura factura = facturaService.saveFactura(facturaDto);
         FacturaPDF pdf = new FacturaPDF();
         pdf.generarPDF(factura);
 
         FacturaXML xml = new FacturaXML();
         xml.generateXML(factura);
-        facturaService.saveFactura(facturaDto);
-        return "redirect:/provedor";
-//        return "redirect:/factura/view/" + factura.getId();
+        return "redirect:/factura/pdf/" + factura.getId();
+    }
+
+    // Muestra el PDF de la factura directamente en el navegador
+    @GetMapping("/factura/pdf/{facturaId}")
+    public ResponseEntity<byte[]> verPdf(@PathVariable("facturaId") Long facturaId) throws IOException {
+        Path archivo = Paths.get("Factura" + facturaId + ".pdf");
+        if (!Files.exists(archivo)) {
+            return ResponseEntity.notFound().build();
+        }
+        return ResponseEntity.ok()
+                .contentType(MediaType.APPLICATION_PDF)
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=\"Factura" + facturaId + ".pdf\"")
+                .body(Files.readAllBytes(archivo));
     }
 
 
-    @GetMapping("/factura/{facturarId}/delete")
-    public String deleteFactura(@PathVariable("facturaId") Long facturaId) {
+    @GetMapping("/factura/delete/{facturaId}")
+    public String deleteFactura(@PathVariable("facturaId") Long facturaId) throws IOException {
+        FacturaDto factura = facturaService.findFacturaById(facturaId);
+        long provedorId = factura.getProvedor().getId();
         facturaService.deleteFactura(facturaId);
-        return "redirect:presentation/factura";
+        // También se eliminan los archivos generados de esa factura
+        Files.deleteIfExists(Paths.get("Factura" + facturaId + ".pdf"));
+        Files.deleteIfExists(Paths.get("factura" + facturaId + ".xml"));
+        return "redirect:/factura/provedor/" + provedorId;
     }
 
     @GetMapping("/factura/view/{facturaId}")

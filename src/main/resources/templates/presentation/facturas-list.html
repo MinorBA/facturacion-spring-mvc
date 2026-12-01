@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="~{presentation/layout}">
+<head>
+    <title>Facturas</title>
+</head>
+<body>
+<section layout:fragment="body" class="py-5">
+    <div class="container px-5 my-5">
+        <div class="text-center mb-4">
+            <h1 class="fw-bolder">Facturas</h1>
+            <p th:if="${provedorNombre != null}" class="lead fw-normal text-muted mb-0"
+               th:text="'Proveedor: ' + ${provedorNombre}"></p>
+        </div>
+
+        <div class="mb-3">
+            <a th:href="@{/provedor}" class="btn btn-secondary">Volver a Proveedores</a>
+        </div>
+
+        <div th:if="${#lists.isEmpty(factura)}" class="alert alert-info">No hay facturas registradas.</div>
+
+        <div th:if="${not #lists.isEmpty(factura)}" class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                <tr>
+                    <th>N° Factura</th>
+                    <th>Fecha</th>
+                    <th>Cliente</th>
+                    <th class="text-end">Factura</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="f : ${factura}">
+                    <td th:text="${f.numeroFactura}"></td>
+                    <td th:text="${#temporals.format(f.createdOn, 'dd/MM/yyyy HH:mm')}"></td>
+                    <td th:text="${f.cliente != null} ? ${f.cliente.nombre} : '-'"></td>
+                    <td class="text-end">
+                        <a th:href="@{/factura/pdf/{id}(id=${f.id})}" target="_blank" class="btn btn-sm btn-primary">Ver PDF</a>
+                        <a th:href="@{/factura/delete/{id}(id=${f.id})}" class="btn btn-sm btn-danger"
+                           onclick="return confirm('¿Eliminar esta factura?');">Eliminar</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

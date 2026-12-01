@@ -50,7 +50,13 @@ public class FacturaServiceImpl implements FacturaService {
 
     @Override
     public void deleteFactura(long id) {
-        provedorRepository.deleteById(id);
+        facturasRepository.deleteById(id);
+    }
+
+    @Override
+    public List<FacturaDto> findFacturasByProvedor(long provedorId) {
+        return facturasRepository.findByProvedorId(provedorId).stream()
+                .map(factura -> mapToFacturaDto(factura)).collect(Collectors.toList());
     }
 
     @Override

@@ -1,6 +1,7 @@
 package org.grupo_e.proyecto1_grupoe.data.dto;
 
-import jakarta.validation.constraints.Digits;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotEmpty;
 import lombok.AllArgsConstructor;
@@ -15,7 +16,8 @@ import org.grupo_e.proyecto1_grupoe.logic.models.Provedor;
 @Builder
 public class ClienteDto {
     private long id;
-    @Digits(integer = 12, fraction = 0, message = "La cedula debe tener entre 1 y 12 dígitos")
+    @Min(value = 100000000L, message = "La cédula debe tener exactamente 9 dígitos")
+    @Max(value = 999999999L, message = "La cédula debe tener exactamente 9 dígitos")
     private long cedula;
     @NotEmpty(message = "El nombre no puede estar vacio")
     private String nombre;

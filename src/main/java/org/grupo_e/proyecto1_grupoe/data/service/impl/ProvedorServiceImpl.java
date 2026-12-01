@@ -7,7 +7,9 @@ import org.grupo_e.proyecto1_grupoe.data.service.ProvedorService;
 import org.grupo_e.proyecto1_grupoe.logic.models.Provedor;
 import org.grupo_e.proyecto1_grupoe.logic.models.UserEntity;
 import org.grupo_e.proyecto1_grupoe.logic.security.SecurityUtil;
+import org.grupo_e.proyecto1_grupoe.data.repository.FacturasRepository;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -19,10 +21,13 @@ import static org.grupo_e.proyecto1_grupoe.data.mapper.ProvedorMapper.maptoProve
 public class ProvedorServiceImpl implements ProvedorService {
    private ProvedorRepository provedorRepository;
    private UserRepository userRepository;
+   private FacturasRepository facturasRepository;
 
-   public ProvedorServiceImpl(ProvedorRepository provedorRepository, UserRepository userRepository) {
+   public ProvedorServiceImpl(ProvedorRepository provedorRepository, UserRepository userRepository,
+                              FacturasRepository facturasRepository) {
        this.provedorRepository = provedorRepository;
        this.userRepository = userRepository;
+       this.facturasRepository = facturasRepository;
    }
 
     @Override
@@ -34,7 +39,7 @@ public class ProvedorServiceImpl implements ProvedorService {
     @Override
     public Provedor saveProvedor(ProvedorDto provedorDto) {
         String username = SecurityUtil.getSessionUser();
-        UserEntity user = userRepository.findByUsername("minor");
+        UserEntity user = findSessionUser(username);
         Provedor provedor = maptoProvedor(provedorDto);
         provedor.setCreatedBy(user);
         return provedorRepository.save(provedor);
@@ -43,16 +48,29 @@ public class ProvedorServiceImpl implements ProvedorService {
     @Override
     public void updateProvedor(ProvedorDto provedorDto) {
         String username = SecurityUtil.getSessionUser();
-        UserEntity user = userRepository.findByUsername("minor");
+        UserEntity user = findSessionUser(username);
         Provedor provedor = maptoProvedor(provedorDto);
         provedor.setCreatedBy(user);
         provedorRepository.save(provedor);
     }
 
-    @Override
-    public void deleteProvedor(long id) {
-       provedorRepository.deleteById(id);
+    // La sesión guarda el email como nombre (ver CustomUserDetailsService), con username como respaldo
+    private UserEntity findSessionUser(String name) {
+        if (name == null) {
+            return null;
+        }
+        UserEntity user = userRepository.findByEmail(name);
+        return user != null ? user : userRepository.findFirstByUsername(name);
+    }
 
+    @Override
+    @Transactional
+    public void deleteProvedor(long id) {
+        // Las facturas se borran primero: referencian a clientes y productos del proveedor,
+        // y si se borran después Hibernate intenta poner cliente_id en null.
+        facturasRepository.deleteAll(facturasRepository.findByProvedorId(id));
+        facturasRepository.flush();
+        provedorRepository.deleteById(id);
     }
 
     @Override

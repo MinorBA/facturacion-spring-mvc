@@ -6,9 +6,10 @@ Aplicación web para que pequeños proveedores registren a sus clientes y produc
 
 ## Funcionalidades
 
-- Registro e inicio de sesión de usuarios con **Spring Security** (contraseñas cifradas).
+- Registro e inicio de sesión de usuarios con **Spring Security** (contraseñas cifradas) y validación de datos (por ejemplo, cédulas de 9 dígitos).
 - CRUD de **proveedores**, **clientes** y **productos**. Cada proveedor administra solo sus propios datos.
-- Creación de **facturas** con cliente, productos y fecha de emisión.
+- **Pantalla de inicio** después de iniciar sesión, con acceso a cada módulo.
+- Creación de **facturas** con cliente, productos y fecha de emisión, y **listado de las facturas** de cada proveedor.
 - Exportación de cada factura a **PDF** (iText) y **XML** (Jakarta XML Binding).
 - Vistas renderizadas en el servidor con **Thymeleaf** y un layout común.
 

@@ -15,7 +15,10 @@ import org.springframework.web.bind.annotation.ModelAttribute;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 
+import org.springframework.web.bind.annotation.RequestParam;
+
 import java.util.List;
+import java.util.stream.Collectors;
 
 @Controller
 public class ProvedorController {
@@ -28,13 +31,31 @@ public class ProvedorController {
         this.userService = userService;
     }
     @GetMapping("/")
-    public String home() {
-        return "presentation/provedor-list";
+    public String home(@RequestParam(value = "welcome", required = false) String welcome, Model model) {
+        if (welcome != null) {
+            String sessionName = SecurityUtil.getSessionUser();
+            UserEntity user = sessionName == null ? null : userService.findByEmail(sessionName);
+            if (user == null && sessionName != null) {
+                user = userService.findByUsername(sessionName);
+            }
+            if (user != null) {
+                model.addAttribute("welcome", user.getUsername());
+            }
+        }
+        return "presentation/home";
     }
     @GetMapping("/provedor")
-    public String listProvedor(Model model) {
+    public String listProvedor(@RequestParam(value = "q", required = false) String q, Model model) {
         UserEntity user = new UserEntity();
         List<ProvedorDto> provedor = provedorService.findAllProvedor();
+        if (q != null && !q.isBlank()) {
+            String filtro = q.trim().toLowerCase();
+            provedor = provedor.stream()
+                    .filter(p -> (p.getNombre() != null && p.getNombre().toLowerCase().contains(filtro))
+                            || String.valueOf(p.getCedula()).contains(filtro))
+                    .collect(Collectors.toList());
+        }
+        model.addAttribute("q", q);
         String username = SecurityUtil.getSessionUser();
         if(username!=null){
             user = userService.findByUsername(username);

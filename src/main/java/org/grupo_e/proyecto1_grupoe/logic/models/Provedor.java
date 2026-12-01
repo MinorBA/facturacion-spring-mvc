@@ -32,7 +32,7 @@ public class Provedor {
     private List<Producto> productoList = new ArrayList<>();
     @OneToMany(mappedBy = "provedor", cascade = CascadeType.REMOVE)
     private List<Cliente> clientesList = new ArrayList<>();
-   @OneToMany(mappedBy = "provedor", cascade = CascadeType.REMOVE)
+    @OneToMany(mappedBy = "provedor", cascade = CascadeType.REMOVE)
     private List<Factura> facturasList = new ArrayList<>();
 
 }

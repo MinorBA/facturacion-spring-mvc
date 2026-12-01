@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" role="img" aria-label="Factura electrónica">
+  <rect width="480" height="360" rx="24" fill="#eef3fb"/>
+  <!-- documento de fondo -->
+  <rect x="120" y="50" width="220" height="270" rx="12" fill="#d7e3f7" transform="rotate(-6 230 185)"/>
+  <!-- factura -->
+  <rect x="140" y="40" width="220" height="280" rx="12" fill="#ffffff" stroke="#c5d3ea" stroke-width="2"/>
+  <rect x="140" y="40" width="220" height="48" rx="12" fill="#212529"/>
+  <rect x="140" y="70" width="220" height="18" fill="#212529"/>
+  <text x="160" y="72" font-family="Arial, sans-serif" font-size="18" font-weight="bold" fill="#ffffff">FACTURA</text>
+  <text x="300" y="72" font-family="Arial, sans-serif" font-size="14" fill="#9fb7e0">#0001</text>
+  <!-- líneas -->
+  <rect x="160" y="108" width="90" height="8" rx="4" fill="#c5d3ea"/>
+  <rect x="160" y="126" width="140" height="8" rx="4" fill="#dde6f4"/>
+  <rect x="160" y="160" width="180" height="1.5" fill="#c5d3ea"/>
+  <rect x="160" y="176" width="110" height="8" rx="4" fill="#dde6f4"/>
+  <rect x="300" y="176" width="40" height="8" rx="4" fill="#c5d3ea"/>
+  <rect x="160" y="196" width="90" height="8" rx="4" fill="#dde6f4"/>
+  <rect x="300" y="196" width="40" height="8" rx="4" fill="#c5d3ea"/>
+  <rect x="160" y="216" width="120" height="8" rx="4" fill="#dde6f4"/>
+  <rect x="300" y="216" width="40" height="8" rx="4" fill="#c5d3ea"/>
+  <rect x="160" y="244" width="180" height="1.5" fill="#c5d3ea"/>
+  <text x="160" y="276" font-family="Arial, sans-serif" font-size="15" font-weight="bold" fill="#212529">TOTAL</text>
+  <rect x="280" y="262" width="60" height="18" rx="4" fill="#0d6efd"/>
+  <!-- sello de verificación -->
+  <circle cx="352" cy="288" r="40" fill="#198754"/>
+  <path d="M334 288 l12 12 l22 -24" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- etiqueta XML -->
+  <rect x="64" y="236" width="70" height="34" rx="8" fill="#0d6efd"/>
+  <text x="99" y="259" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">&lt;XML&gt;</text>
+  <!-- etiqueta PDF -->
+  <rect x="64" y="82" width="62" height="34" rx="8" fill="#dc3545"/>
+  <text x="95" y="105" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" font-weight="bold" fill="#ffffff">PDF</text>
+</svg>
